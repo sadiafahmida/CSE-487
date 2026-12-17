@@ -1,0 +1,1 @@
+Add sanitized screenshots and test outputs here. Blur usernames, host paths and any sensitive information.

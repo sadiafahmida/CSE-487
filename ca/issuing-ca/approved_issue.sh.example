@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# EXAMPLE ONLY. Export and sanitize the actual project workflow wrapper.
+# This placeholder does not enforce OpenSSL CA authorization by itself.
+set -euo pipefail
+echo "Replace with the reviewed two-person approval workflow from the original lab."
+echo "Remember: direct access to openssl ca may bypass a wrapper unless OS permissions prevent it."

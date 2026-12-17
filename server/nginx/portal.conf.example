@@ -1,0 +1,39 @@
+# Sanitized Nginx template — adapt certificate/CRL paths and review before enabling.
+server {
+    listen 80;
+    server_name portal.dhrubotara.test;
+    return 301 https://$host$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name portal.dhrubotara.test;
+
+    ssl_certificate     /etc/nginx/ssl/fullchain.pem;
+    ssl_certificate_key /etc/nginx/ssl/portal-server.key.pem; # local secret; never commit
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+
+    ssl_client_certificate /etc/nginx/ssl/root-ca.cert.pem;
+    ssl_verify_client optional;
+    ssl_crl /etc/nginx/ssl/issuing-ca.crl.pem;
+    ssl_verify_depth 2;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    location / {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+    }
+
+    location /branch/upload {
+        if ($ssl_client_verify != SUCCESS) { return 403; }
+        proxy_pass http://127.0.0.1:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Client-Verify $ssl_client_verify;
+        proxy_set_header X-Client-DN $ssl_client_s_dn;
+    }
+}

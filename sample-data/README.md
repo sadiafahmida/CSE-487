@@ -1,0 +1,1 @@
+Only synthetic demonstration PDFs/data belong here. Do not add real patient reports.

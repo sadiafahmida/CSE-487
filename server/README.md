@@ -1,0 +1,1 @@
+Export the original Flask/Gunicorn app and helper scripts from the Lab Server. Keep private keys, .env, SQLite runtime databases and real uploads out of Git.

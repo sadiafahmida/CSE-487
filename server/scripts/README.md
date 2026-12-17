@@ -1,0 +1,1 @@
+Add the actual expiry monitor, issuance-log monitor and deployment scripts exported from the Lab Server. Known original locations include `/opt/dhrubotara_portal` and the Nginx CRL path `/etc/nginx/ssl/issuing-ca.crl.pem`. Sanitize absolute paths and remove secrets before committing.
